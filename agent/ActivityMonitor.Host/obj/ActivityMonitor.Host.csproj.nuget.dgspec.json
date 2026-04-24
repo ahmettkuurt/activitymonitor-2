@@ -1,0 +1,529 @@
+{
+  "format": 1,
+  "restore": {
+    "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Host/ActivityMonitor.Host.csproj": {}
+  },
+  "projects": {
+    "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Core/ActivityMonitor.Core.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Core/ActivityMonitor.Core.csproj",
+        "projectName": "ActivityMonitor.Core",
+        "projectPath": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Core/ActivityMonitor.Core.csproj",
+        "packagesPath": "/Users/ahmet/.nuget/packages/",
+        "outputPath": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Core/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/ahmet/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "System.Text.Json": {
+              "target": "Package",
+              "version": "[8.0.4, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.420/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Host/ActivityMonitor.Host.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Host/ActivityMonitor.Host.csproj",
+        "projectName": "ActivityMonitor.Host",
+        "projectPath": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Host/ActivityMonitor.Host.csproj",
+        "packagesPath": "/Users/ahmet/.nuget/packages/",
+        "outputPath": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Host/obj/",
+        "projectStyle": "PackageReference",
+        "crossTargeting": true,
+        "configFilePaths": [
+          "/Users/ahmet/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0",
+          "net8.0-macos",
+          "net8.0-windows"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Core/ActivityMonitor.Core.csproj": {
+                "projectPath": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Core/ActivityMonitor.Core.csproj"
+              },
+              "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Infrastructure/ActivityMonitor.Infrastructure.csproj": {
+                "projectPath": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Infrastructure/ActivityMonitor.Infrastructure.csproj"
+              },
+              "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.MacOS/ActivityMonitor.MacOS.csproj": {
+                "projectPath": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.MacOS/ActivityMonitor.MacOS.csproj"
+              }
+            }
+          },
+          "net8.0-macos15.0": {
+            "targetAlias": "net8.0-macos",
+            "projectReferences": {
+              "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Core/ActivityMonitor.Core.csproj": {
+                "projectPath": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Core/ActivityMonitor.Core.csproj"
+              },
+              "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Infrastructure/ActivityMonitor.Infrastructure.csproj": {
+                "projectPath": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Infrastructure/ActivityMonitor.Infrastructure.csproj"
+              },
+              "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.MacOS/ActivityMonitor.MacOS.csproj": {
+                "projectPath": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.MacOS/ActivityMonitor.MacOS.csproj"
+              }
+            }
+          },
+          "net8.0-windows7.0": {
+            "targetAlias": "net8.0-windows",
+            "projectReferences": {
+              "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Core/ActivityMonitor.Core.csproj": {
+                "projectPath": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Core/ActivityMonitor.Core.csproj"
+              },
+              "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Infrastructure/ActivityMonitor.Infrastructure.csproj": {
+                "projectPath": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Infrastructure/ActivityMonitor.Infrastructure.csproj"
+              },
+              "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.MacOS/ActivityMonitor.MacOS.csproj": {
+                "projectPath": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.MacOS/ActivityMonitor.MacOS.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.Data.Sqlite": {
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
+            "Microsoft.Extensions.Hosting": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.Extensions.Hosting.Systemd": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.Extensions.Hosting.WindowsServices": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.Extensions.Http.Polly": {
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
+            "Polly": {
+              "target": "Package",
+              "version": "[8.4.1, )"
+            },
+            "Polly.Extensions.Http": {
+              "target": "Package",
+              "version": "[3.0.0, )"
+            },
+            "Serilog.Extensions.Hosting": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Serilog.Sinks.Console": {
+              "target": "Package",
+              "version": "[6.0.0, )"
+            },
+            "Serilog.Sinks.File": {
+              "target": "Package",
+              "version": "[5.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.420/PortableRuntimeIdentifierGraph.json"
+        },
+        "net8.0-macos15.0": {
+          "targetAlias": "net8.0-macos",
+          "dependencies": {
+            "Microsoft.Data.Sqlite": {
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
+            "Microsoft.Extensions.Hosting": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.Extensions.Hosting.Systemd": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.Extensions.Hosting.WindowsServices": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.Extensions.Http.Polly": {
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
+            "Microsoft.NET.ILLink.Tasks": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.26, )",
+              "autoReferenced": true
+            },
+            "Polly": {
+              "target": "Package",
+              "version": "[8.4.1, )"
+            },
+            "Polly.Extensions.Http": {
+              "target": "Package",
+              "version": "[3.0.0, )"
+            },
+            "Serilog.Extensions.Hosting": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Serilog.Sinks.Console": {
+              "target": "Package",
+              "version": "[6.0.0, )"
+            },
+            "Serilog.Sinks.File": {
+              "target": "Package",
+              "version": "[5.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Runtime.osx-x64",
+              "version": "[8.0.26, 8.0.26]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Runtime.osx-x64",
+              "version": "[8.0.26, 8.0.26]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.macOS": {
+              "privateAssets": "all"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.420/PortableRuntimeIdentifierGraph.json"
+        },
+        "net8.0-windows7.0": {
+          "targetAlias": "net8.0-windows",
+          "dependencies": {
+            "Microsoft.Data.Sqlite": {
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
+            "Microsoft.Extensions.Hosting": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.Extensions.Hosting.Systemd": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.Extensions.Hosting.WindowsServices": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.Extensions.Http.Polly": {
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
+            "Polly": {
+              "target": "Package",
+              "version": "[8.4.1, )"
+            },
+            "Polly.Extensions.Http": {
+              "target": "Package",
+              "version": "[3.0.0, )"
+            },
+            "Serilog.Extensions.Hosting": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Serilog.Sinks.Console": {
+              "target": "Package",
+              "version": "[6.0.0, )"
+            },
+            "Serilog.Sinks.File": {
+              "target": "Package",
+              "version": "[5.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.420/PortableRuntimeIdentifierGraph.json"
+        }
+      },
+      "runtimes": {
+        "osx-x64": {
+          "#import": []
+        }
+      }
+    },
+    "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Infrastructure/ActivityMonitor.Infrastructure.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Infrastructure/ActivityMonitor.Infrastructure.csproj",
+        "projectName": "ActivityMonitor.Infrastructure",
+        "projectPath": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Infrastructure/ActivityMonitor.Infrastructure.csproj",
+        "packagesPath": "/Users/ahmet/.nuget/packages/",
+        "outputPath": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Infrastructure/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/ahmet/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Core/ActivityMonitor.Core.csproj": {
+                "projectPath": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Core/ActivityMonitor.Core.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.Data.Sqlite": {
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
+            "Microsoft.Extensions.Http.Polly": {
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
+            "Microsoft.Extensions.Logging.Abstractions": {
+              "target": "Package",
+              "version": "[8.0.1, )"
+            },
+            "Microsoft.Extensions.Options": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Polly": {
+              "target": "Package",
+              "version": "[8.4.1, )"
+            },
+            "Polly.Extensions.Http": {
+              "target": "Package",
+              "version": "[3.0.0, )"
+            },
+            "System.Text.Json": {
+              "target": "Package",
+              "version": "[8.0.4, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.420/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.MacOS/ActivityMonitor.MacOS.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.MacOS/ActivityMonitor.MacOS.csproj",
+        "projectName": "ActivityMonitor.MacOS",
+        "projectPath": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.MacOS/ActivityMonitor.MacOS.csproj",
+        "packagesPath": "/Users/ahmet/.nuget/packages/",
+        "outputPath": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.MacOS/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/ahmet/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0-macos"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0-macos15.0": {
+            "targetAlias": "net8.0-macos",
+            "projectReferences": {
+              "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Core/ActivityMonitor.Core.csproj": {
+                "projectPath": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Core/ActivityMonitor.Core.csproj"
+              },
+              "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Infrastructure/ActivityMonitor.Infrastructure.csproj": {
+                "projectPath": "/Users/ahmet/Desktop/activitymonitor 2/agent/ActivityMonitor.Infrastructure/ActivityMonitor.Infrastructure.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0-macos15.0": {
+          "targetAlias": "net8.0-macos",
+          "dependencies": {
+            "Microsoft.NET.ILLink.Tasks": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.26, )",
+              "autoReferenced": true
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.macOS": {
+              "privateAssets": "all"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.420/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

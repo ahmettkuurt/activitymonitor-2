@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>ActivityMonitor.Windows</RootNamespace>
+    <AssemblyName>ActivityMonitor.Windows</AssemblyName>
+    <Description>Win32 P/Invoke, WinGDI ekran yakalama, Raw Input fare/klavye hook'ları</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ActivityMonitor.Core\ActivityMonitor.Core.csproj" />
+    <ProjectReference Include="..\ActivityMonitor.Infrastructure\ActivityMonitor.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

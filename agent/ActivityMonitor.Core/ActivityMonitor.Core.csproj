@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ActivityMonitor.Core</RootNamespace>
+    <AssemblyName>ActivityMonitor.Core</AssemblyName>
+    <Description>Platform bağımsız domain modelleri ve interface tanımları. Dış bağımlılık içermez.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Yalnızca System.Text.Json - dış bağımlılık minimum -->
+    <PackageReference Include="System.Text.Json" Version="8.0.4" />
+  </ItemGroup>
+
+</Project>

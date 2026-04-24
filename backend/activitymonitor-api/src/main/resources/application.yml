@@ -1,0 +1,123 @@
+spring:
+  application:
+    name: activitymonitor-api
+
+  # Java 21 Virtual Threads (Project Loom)
+  threads:
+    virtual:
+      enabled: true
+
+  # Veritabanı
+  datasource:
+    url: ${ACTIVITYMONITOR_DB_URL:jdbc:postgresql://localhost:5432/activitymonitor}
+    username: ${ACTIVITYMONITOR_DB_USER:activitymonitor}
+    password: ${ACTIVITYMONITOR_DB_PASSWORD:activitymonitor}
+    hikari:
+      maximum-pool-size: ${HIKARI_MAX_POOL_SIZE:20}
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  # JPA / Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  # Flyway migration
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  # RabbitMQ
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+
+  # JSON serialization
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: UTC
+
+# Server
+server:
+  port: 8080
+  compression:
+    enabled: true
+    mime-types: application/json,application/xml,text/html,text/plain
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, prometheus, metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+# ActivityMonitor konfigürasyonu
+activitymonitor:
+  jwt:
+    secret: ${JWT_SECRET:activitymonitor-secret-key-must-be-at-least-256-bits-long-for-hs256}
+    access-token-expiry-minutes: 15
+    refresh-token-expiry-days: 7
+
+  storage:
+    endpoint: ${S3_ENDPOINT:http://localhost:9000}
+    region: ${S3_REGION:us-east-1}
+    access-key: ${S3_ACCESS_KEY:minioadmin}
+    secret-key: ${S3_SECRET_KEY:minioadmin}
+    bucket-name: ${S3_BUCKET:activitymonitor-screenshots}
+
+  health-check:
+    silence-threshold-minutes: 5
+
+  sync:
+    batch-size: 50
+    max-retries: 6
+
+# Resilience4j
+resilience4j:
+  retry:
+    instances:
+      activityIngestion:
+        max-attempts: 6
+        wait-duration: 2s
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+        randomized-wait-factor: 0.3
+        retry-exceptions:
+          - java.io.IOException
+          - org.springframework.web.client.HttpServerErrorException
+  circuit-breaker:
+    instances:
+      activityIngestion:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+
+# Logging
+logging:
+  level:
+    com.activitymonitor: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

@@ -1,0 +1,204 @@
+version: '3.9'
+
+# ActivityMonitor - Docker Compose
+# Servisler: PostgreSQL, RabbitMQ, MinIO, Backend API, Web Panel
+
+networks:
+  activitymonitor:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  rabbitmq_data:
+  minio_data:
+
+services:
+  # ============================================================
+  # PostgreSQL 16
+  # ============================================================
+  postgres:
+    image: postgres:16-alpine
+    container_name: activitymonitor-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: activitymonitor
+      POSTGRES_USER: activitymonitor
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-activitymonitor}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - activitymonitor
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U activitymonitor -d activitymonitor"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================================
+  # RabbitMQ 3.13 (Management UI dahil)
+  # ============================================================
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: activitymonitor-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-activitymonitor}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-activitymonitor}
+      RABBITMQ_DEFAULT_VHOST: /
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"  # Management UI
+    networks:
+      - activitymonitor
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+
+  # ============================================================
+  # MinIO (S3-compatible object storage)
+  # ============================================================
+  minio:
+    image: minio/minio:latest
+    container_name: activitymonitor-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin}
+    volumes:
+      - minio_data:/data
+    ports:
+      - "9000:9000"
+      - "9001:9001"  # MinIO Console
+    networks:
+      - activitymonitor
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # MinIO bucket oluşturma (init container)
+  minio-init:
+    image: minio/mc:latest
+    container_name: activitymonitor-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    networks:
+      - activitymonitor
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 ${MINIO_ACCESS_KEY:-minioadmin} ${MINIO_SECRET_KEY:-minioadmin};
+      mc mb --ignore-existing local/activitymonitor-screenshots;
+      mc anonymous set none local/activitymonitor-screenshots;
+      echo 'MinIO bucket hazır';
+      "
+
+  # ============================================================
+  # Spring Boot Backend API
+  # ============================================================
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: activitymonitor-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    environment:
+      # Veritabanı
+      ACTIVITYMONITOR_DB_URL: jdbc:postgresql://postgres:5432/activitymonitor
+      ACTIVITYMONITOR_DB_USER: activitymonitor
+      ACTIVITYMONITOR_DB_PASSWORD: ${POSTGRES_PASSWORD:-activitymonitor}
+      # RabbitMQ
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER:-activitymonitor}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-activitymonitor}
+      # MinIO / S3
+      S3_ENDPOINT: http://minio:9000
+      S3_REGION: us-east-1
+      S3_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
+      S3_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin}
+      S3_BUCKET: activitymonitor-screenshots
+      # JWT
+      JWT_SECRET: ${JWT_SECRET:-activitymonitor-secret-key-must-be-at-least-256-bits-long-for-hs256}
+      # JVM
+      JAVA_OPTS: "-XX:+UseVirtualThreads -XX:MaxRAMPercentage=75.0"
+    ports:
+      - "8080:8080"
+    networks:
+      - activitymonitor
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  # ============================================================
+  # React Web Panel (Nginx)
+  # ============================================================
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: activitymonitor-web
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:80"
+    networks:
+      - activitymonitor
+
+  # ============================================================
+  # Prometheus (Metrik toplama)
+  # ============================================================
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: activitymonitor-prometheus
+    restart: unless-stopped
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    networks:
+      - activitymonitor
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.retention.time=30d'
+
+  # ============================================================
+  # Grafana (Dashboard)
+  # ============================================================
+  grafana:
+    image: grafana/grafana:latest
+    container_name: activitymonitor-grafana
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+    ports:
+      - "3001:3000"
+    networks:
+      - activitymonitor
+    depends_on:
+      - prometheus
